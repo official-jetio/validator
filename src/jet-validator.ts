@@ -534,7 +534,7 @@ export class JetValidator {
   //#region compile
 
   compile(
-    fschema: object | boolean,
+    fschema: SchemaDefinition | boolean,
     config?: ValidatorOptions,
   ): ErrorAttachedValidatorFn {
     const schema =

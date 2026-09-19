@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-09-19
+### Changed
+- ```npx jet-meta load``` now emits strictly es modules, it generates a `loader.mjs` file and a `loader.d.mts` file
 
 ## [3.0.0] - 2026-09-03
 
@@ -136,6 +139,7 @@ Breaking release. Most changes correct flawed v1 behavior and affect little real
 - Launched the official documentation site at https://jet-validator-docs.vercel.app
 - Full Nextra v4 site with Pagefind search, covering all features across 13 pages.
 
+[3.0.1]: https://github.com/official-jetio/validator/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/official-jetio/validator/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/official-jetio/validator/compare/v1.0.9...v2.0.0
 [1.1.0]: https://github.com/official-jetio/validator/compare/v1.0.9...v1.1.0
