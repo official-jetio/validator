@@ -1,3 +1,5 @@
+import { FullFormats } from "../utilities";
+
 export type PrimitiveType = "string" | "number" | "boolean" | "integer";
 export type BaseType = PrimitiveType | "array" | "object" | "null";
 export type SchemaType = BaseType | BaseType[];
@@ -54,7 +56,7 @@ export interface BaseSchema<T = any> {
   minLength?: number | $data;
   maxLength?: number | $data;
   pattern?: string | $data;
-  format?: string | $data;
+  format?: FullFormats | (string & {}) | $data;
   formatMode?: "fast" | "full";
   minimum?: number | $data;
   maximum?: number | $data;

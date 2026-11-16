@@ -88,7 +88,7 @@ export class JetValidator {
   private initFormatValidators(): Record<string, FormatDefinition> {
     if (this.options.formatMode === false) return {};
     return this.options.formatMode === "full"
-      ? { ...FULL_FORMAT_VALIDATORS }
+      ? { ...(FULL_FORMAT_VALIDATORS as any) }
       : { ...FAST_FORMAT_VALIDATORS };
   }
 
@@ -405,7 +405,7 @@ export class JetValidator {
   }
 
   validate(
-    schema: object | boolean | string,
+    schema: SchemaDefinition | boolean | string,
     data: any,
     config?: ValidatorOptions,
   ): ValidationResult {
@@ -420,7 +420,7 @@ export class JetValidator {
   }
 
   async validateAsync(
-    schema: object | boolean | string,
+    schema: SchemaDefinition | boolean | string,
     data: any,
     config?: ValidatorOptions,
   ): Promise<ValidationResult> {

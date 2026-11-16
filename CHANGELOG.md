@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-11-16
+
+### Added
+- Editor autocomplete for built-in format names when a schema is typed as `SchemaDefinition` or passed to the `compile` methods (for example `{ format: "date-time" }`). Custom formats registered with `addFormat` are still accepted.
+
+### Changed
+Several built-in formats now follow their specifications more closely. Review any schema that relies on the formats below.
+
+Scope: unless noted otherwise, changes apply to `formatMode: "full"`. The `ipv6`, `uri-template`, `iri`, `iri-reference`, `url`, `idn-email`, `idn-hostname`, `int32` and `int64` changes apply in both modes. Fast mode stays deliberately lenient (for example `date` does not check the day of the month), but it no longer rejects valid values (see "Fast mode" below).
+
+Stricter (values that used to pass may now fail):
+- `int32` / `int64`: these formats are now actually enforced on numbers. Previously they were never applied, so any number passed. `int32` now requires an integer within the 32-bit range, and `int64` requires an integer. Because JavaScript numbers cannot represent the full 64-bit range, `int64` has no range check. The formats apply to `number` and `integer` data. If your values arrive as strings, enable `coerceTypes` so they are converted before the format check runs.
+- `date-time` / `time`: offsets must be `+HH:MM` (`+0100` and `+01` are rejected), hour `24` is rejected, and a leap second (`:60`) is only accepted at 23:59:60 UTC.
+- `iso-time` / `iso-date-time`: out-of-range timezone offsets (such as `+99:99`) are rejected.
+- `uri` / `uri-reference`: an invalid port (`http://example.com:abc/path`) is rejected, and `uri-reference` no longer accepts `"` in paths.
+- `iri` / `iri-reference`: malformed percent-encoding is rejected.
+- `url`: hostnames cannot start or end with `-` or have a label over 63 characters, and the user-info part can no longer contain `/`, `?`, `#` or `@`.
+
+More permissive (values that used to fail may now pass):
+- `uri`: an empty path is accepted (`a:`).
+- `uri-reference`: empty references are accepted (`""`, `#fragment`, `?query=1`).
+- `ipv6`: IPv4-embedded forms are accepted (`::ffff:192.168.0.1`).
+- `uri-template`: dots in variable names are accepted (`{a.b}`).
+- `idn-email` / `idn-hostname`: non-ASCII addresses and hostnames are accepted (approximate IDNA checks).
+- `url`: `localhost`, private and loopback IPs, addresses ending in `.0`/`.255`, a query or fragment directly after the host, and one-digit ports are accepted.
+
+Fast mode (values that used to fail may now pass):
+- `time` / `date-time`: timezone offsets up to ±23:59 are accepted (previously ±12:00), as are leap seconds (`:60`) and fractional seconds of any length.
+- `iso-time` / `iso-date-time`: timezone offsets and leap seconds are now accepted, matching full mode.
+- `uri-reference`: empty references (`""`, `#fragment`, `?query=1`) are accepted.
+
+### Fixed
+- `url` validation no longer becomes slow on very long inputs.
+- Fixed format validation problems in `uri`, `uri-reference`, `ipv6`, `uri-template`, `iri` and `date-time`, reported by [trackoor](https://github.com/trackoor) ([UCSB PLSE](https://ucsbplse.github.io/)).
+
 ## [3.0.1] - 2026-09-19
 ### Changed
 - ```npx jet-meta load``` now emits strictly es modules, it generates a `loader.mjs` file and a `loader.d.mts` file
@@ -29,7 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Brought up to date with recent JSON Schema Test Suite changes across draft-06 through draft-2020-12.
-- "Fixed a range of bugs across `$data`, custom keywords in standalone generation, context leaks in the compiler, unevaluated resolution, and general validation.
+- Fixed a range of bugs across `$data`, custom keywords in standalone generation, context leaks in the compiler, unevaluated resolution, and general validation.
 - `unevaluatedItems` and `unevaluatedProperties` tracking no longer propagates into nested subschemas; it now stops at the correct child level.
 - `removeAdditional` now behaves accordingly. check [docs](https://jet-validator-docs.vercel.app/configuration/data-modification#removeadditional)
 - `default` no longer fails when the property is also `required`; defaults are now hoisted.
@@ -139,6 +174,7 @@ Breaking release. Most changes correct flawed v1 behavior and affect little real
 - Launched the official documentation site at https://jet-validator-docs.vercel.app
 - Full Nextra v4 site with Pagefind search, covering all features across 13 pages.
 
+[3.1.0]: https://github.com/official-jetio/validator/compare/v3.0.1...v3.1.0
 [3.0.1]: https://github.com/official-jetio/validator/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/official-jetio/validator/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/official-jetio/validator/compare/v1.0.9...v2.0.0
