@@ -3,7 +3,10 @@
   "compilerOptions": {
     "noEmit": true,
     "module": "ESNext",
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
   },
   "include": ["src/**/*.ts"],
   "exclude": ["test/**/*.ts", "tests/**/*.ts", "node_modules"]

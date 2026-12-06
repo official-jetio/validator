@@ -1,5 +1,6 @@
 import typescript from "@rollup/plugin-typescript";
-import bundleSize from 'rollup-plugin-bundle-size';
+import bundleSize from "rollup-plugin-bundle-size";
+import dts from "rollup-plugin-dts";
 export default [
   // ===========================================
   // CLI Build (metaschema loader)
@@ -27,7 +28,7 @@ export default [
   {
     input: "src/index.ts",
     output: {
-      file: "dist/index.esm.js",
+      file: "dist/index.mjs",
       format: "esm",
       sourcemap: false,
       exports: "named",
@@ -49,7 +50,7 @@ export default [
   {
     input: "src/index.ts",
     output: {
-      file: "dist/index.cjs.js",
+      file: "dist/index.cjs",
       format: "cjs",
       sourcemap: false,
       exports: "named",
@@ -94,5 +95,11 @@ export default [
       // }),
     ],
     external: [],
+  },
+
+  {
+    input: "src/index.ts",
+    output: { file: "dist/index.d.ts", format: "es" },
+    plugins: [dts()],
   },
 ];

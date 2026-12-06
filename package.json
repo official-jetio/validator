@@ -2,17 +2,22 @@
   "name": "@jetio/validator",
   "version": "3.1.0",
   "description": "Compile schema to functions with Type Inference. Supports Draft 06, 07, 2019-09, and 2020-12.",
-  "main": "dist/index.cjs.js",
-  "module": "dist/index.esm.js",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "browser": "dist/validator.umd.js",
   "unpkg": "dist/validator.umd.js",
   "jsdelivr": "dist/validator.umd.js",
   "exports": {
     ".": {
-      "import": "./dist/index.esm.js",
-      "require": "./dist/index.cjs.js",
-      "types": "./dist/index.d.ts",
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
       "browser": "./dist/validator.umd.js"
     }
   },
@@ -22,7 +27,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "npm run clean && npm run bundle",
+    "build": "npm run clean && npm run bundle && npm run types",
+    "types": "cp dist/index.d.ts dist/index.d.mts && cp dist/index.d.ts dist/index.d.cts",
     "clean": "rm -rf dist/",
     "lint": "eslint src --ext .ts",
     "bundle": "rollup -c",
@@ -81,6 +87,7 @@
     "mitata": "^1.0.34",
     "rollup": "^4.63.1",
     "rollup-plugin-bundle-size": "^1.0.3",
+    "rollup-plugin-dts": "^6.5.1",
     "rollup-plugin-visualizer": "^5.14.0",
     "strip-comments": "^2.0.1",
     "terser": "^5.46.0",

@@ -2,7 +2,10 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "ESNext",
-    "rootDir": "./scripts"
+    "rootDir": "./scripts",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
   },
   "include": ["scripts/**/*.ts"],
   "exclude": ["test/**/*.ts", "tests/**/*.ts", "node_modules"]
